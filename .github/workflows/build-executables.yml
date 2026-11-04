@@ -13,7 +13,7 @@ jobs:
   # 1. Build Windows Executable
   #
   build-windows-exe:
-    name: "script.exe creation using python 3.11 on Windows"
+    name: "script.exe creation using python 3.12 on Windows"
     runs-on: "windows-latest"
     steps:
       - uses: actions/checkout@v6
@@ -21,7 +21,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "latest"
-          python-version: "3.11"
+          python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
       - name: "Install dependencies"
@@ -47,7 +47,7 @@ jobs:
   #
   # Note that this produces an x86_64 build, so it needs Rosetta on ARM based Macs.
   build-macos-executable:
-    name: "script.app creation using python 3.11 on MacOS"
+    name: "script.app creation using python 3.12 on MacOS"
     # The `-intel` images are the x86_64 runners. macos-26-intel is the other
     # option - we stay on 15 so the bundle links against the older SDK and keeps
     # working on the older macOS versions that Intel Macs tend to be stuck on.
@@ -58,7 +58,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "latest"
-          python-version: "3.11"
+          python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
       - name: "Install dependencies"
@@ -90,7 +90,7 @@ jobs:
   # 3. Build Linux Executable
   #
   build-linux-executable:
-    name: "executable creation using python 3.11 on Linux"
+    name: "executable creation using python 3.12 on Linux"
     runs-on: "ubuntu-24.04"
     steps:
       - uses: actions/checkout@v6
@@ -98,7 +98,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "latest"
-          python-version: "3.11"
+          python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
       - name: "Install dependencies"
