@@ -30,6 +30,12 @@ exclude-newer = "1 week"
 [tool.pytest.ini_options]
 # only collect our own tests - not those of any repos checked out under ignore/
 testpaths = ["tests"]
+# script.py lives at the repo root rather than in a package
+pythonpath = ["."]
+filterwarnings = [
+  # eel uses deprecated pyparsing APIs when imported - nothing we can fix here
+  "ignore::DeprecationWarning:eel",
+]
 
 [tool.mypy]
 python_version = "3.12"
